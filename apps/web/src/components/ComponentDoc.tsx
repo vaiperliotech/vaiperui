@@ -87,6 +87,8 @@ export function ComponentDoc({
     if (!component) return null;
 
     const gallery = getVariations(locale)[slug] ?? [];
+    // Players have no intrinsic width: stack them and give each figure the full row.
+    const stacked = slug === "audio-player" || slug === "video-player";
 
     return (
         <article>
@@ -132,14 +134,16 @@ export function ComponentDoc({
                     <div className="mt-5 space-y-4">
                         <PreviewWindow
                             labels={labels}
-                            contentClassName={`gap-x-8 gap-y-6 ${slug === "audio-player" ? "flex-col" : ""}`}
+                            contentClassName={`gap-x-8 gap-y-6 ${stacked ? "flex-col" : ""}`}
                         >
                             {group.items.map((item) => (
                                 <figure
                                     key={item.label}
-                                    className="flex flex-col items-center gap-2.5"
+                                    className={`flex flex-col items-center gap-2.5 ${stacked ? "w-full" : ""}`}
                                 >
-                                    <div className="flex min-h-12 items-center justify-center">
+                                    <div
+                                        className={`flex min-h-12 items-center justify-center ${stacked ? "w-full" : ""}`}
+                                    >
                                         {item.node}
                                     </div>
                                     <figcaption className="font-mono text-xs text-ink-faint">
