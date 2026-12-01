@@ -1030,7 +1030,7 @@ import { AudioPlayer } from "vaiperui";
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `src` | `string` | — | Audio URL |
-| `variant` | `"default" \| "waveform"` | `"default"` | `waveform`: compact card with a clickable waveform, `current / total` time and speed (no volume or mute) |
+| `variant` | `"default" \| "waveform"` | `"default"` | `waveform`: compact card with a clickable waveform, `current / total` time, speed and volume/mute |
 | `bars` | `number` | `52` | `waveform` variant: number of bars |
 | `waveform` | `number[]` | — | `waveform` variant: peaks from 0 to 1, resampled to `bars`; skips the audio analysis |
 | `label` | `string` | `"Audio"` | Accessible name of the player |

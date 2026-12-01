@@ -67,6 +67,77 @@ export function AudioPlayer({
         if (player.ref.current) player.ref.current.playbackRate = speed;
     }, [speed, player.ref]);
 
+    // Click toggles mute; hover (mouse) or long-press (touch) opens the volume slider above the button.
+    const [volumeOpen, setVolumeOpen] = React.useState(false);
+    const volumeRef = React.useRef<HTMLDivElement>(null);
+    const pressTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+    const longPressed = React.useRef(false);
+
+    React.useEffect(() => {
+        if (!volumeOpen) return;
+        const close = (e: PointerEvent) => {
+            if (!volumeRef.current?.contains(e.target as Node)) setVolumeOpen(false);
+        };
+        document.addEventListener("pointerdown", close);
+        return () => document.removeEventListener("pointerdown", close);
+    }, [volumeOpen]);
+
+    const volumeControls = (
+        <div
+            ref={volumeRef}
+            className="relative shrink-0"
+            onPointerEnter={(e) => e.pointerType === "mouse" && setVolumeOpen(true)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setVolumeOpen(false)}
+        >
+            <MediaButton
+                size={size}
+                aria-label={muted || volume === 0 ? text.unmute : text.mute}
+                className="select-none"
+                onClick={() => {
+                    if (longPressed.current) longPressed.current = false;
+                    else player.toggleMute();
+                }}
+                onContextMenu={(e) => e.preventDefault()}
+                onPointerDown={(e) => {
+                    if (e.pointerType === "mouse") return;
+                    longPressed.current = false;
+                    pressTimer.current = setTimeout(() => {
+                        longPressed.current = true;
+                        setVolumeOpen(true);
+                    }, 400);
+                }}
+                onPointerUp={() => clearTimeout(pressTimer.current)}
+                onPointerCancel={() => clearTimeout(pressTimer.current)}
+            >
+                {muted || volume === 0 ? <MutedIcon /> : <VolumeIcon />}
+            </MediaButton>
+            <div
+                className={cn(
+                    "absolute bottom-full left-1/2 z-10 -translate-x-1/2 pb-2",
+                    volumeOpen
+                        ? "visible opacity-100"
+                        : "invisible opacity-0 focus-within:visible focus-within:opacity-100",
+                    controlAnimations[animation],
+                )}
+            >
+                <div className="w-28 rounded-full border border-[var(--vpd-border)] bg-[var(--vpd-surface)] px-3 py-2 shadow-lg">
+                    <Slider
+                        aria-label={text.volume}
+                        min={0}
+                        max={1}
+                        step={0.05}
+                        size="sm"
+                        animation={animation}
+                        variantColor={variantColor}
+                        customColor={customColor}
+                        value={[muted ? 0 : volume]}
+                        onValueChange={([v]) => player.setVolume(v ?? 0)}
+                    />
+                </div>
+            </div>
+        </div>
+    );
+
     const speedButton =
         speeds.length > 0 ? (
             <button
@@ -74,7 +145,7 @@ export function AudioPlayer({
                 aria-label={`${text.speed}: ${speed}x`}
                 onClick={() => setSpeedIndex((i) => (i + 1) % speeds.length)}
                 className={cn(
-                    "shrink-0 rounded-full px-2 py-1 font-medium tabular-nums hover:bg-[var(--vpd-surface-hover)] focus:outline-none focus-visible:ring-4 focus-visible:ring-current/30",
+                    "w-11 shrink-0 rounded-full py-1 text-center font-medium tabular-nums hover:bg-[var(--vpd-surface-hover)] focus:outline-none focus-visible:ring-4 focus-visible:ring-current/30",
                     controlAnimations[animation],
                 )}
             >
@@ -89,7 +160,7 @@ export function AudioPlayer({
                 role="group"
                 aria-label={label}
                 className={cn(
-                    "flex w-full max-w-[480px] items-center gap-3 border border-[var(--vpd-border)] bg-[var(--vpd-surface)] p-3 text-[var(--vpd-text)]",
+                    "flex w-full max-w-[480px] items-center gap-2 border border-[var(--vpd-border)] bg-[var(--vpd-surface)] p-3 text-[var(--vpd-text)]",
                     controlRadius[radius],
                     textSizes[size],
                     color,
@@ -128,6 +199,7 @@ export function AudioPlayer({
                     {formatTime(current)} / {formatTime(duration)}
                 </span>
                 {speedButton}
+                {volumeControls}
             </div>
         );
     }
@@ -138,7 +210,7 @@ export function AudioPlayer({
             role="group"
             aria-label={label}
             className={cn(
-                "flex w-full max-w-md items-center gap-2 border border-[var(--vpd-border)] bg-[var(--vpd-surface)] p-2 text-[var(--vpd-text)]",
+                "flex w-full max-w-[480px] items-center gap-2 border border-[var(--vpd-border)] bg-[var(--vpd-surface)] p-3 text-[var(--vpd-text)]",
                 controlRadius[radius],
                 textSizes[size],
                 color,
@@ -184,26 +256,7 @@ export function AudioPlayer({
                 {formatTime(duration)}
             </span>
             {speedButton}
-            <MediaButton
-                size={size}
-                aria-label={muted || volume === 0 ? text.unmute : text.mute}
-                onClick={player.toggleMute}
-            >
-                {muted || volume === 0 ? <MutedIcon /> : <VolumeIcon />}
-            </MediaButton>
-            <Slider
-                aria-label={text.volume}
-                className="hidden w-16 shrink-0 sm:flex"
-                min={0}
-                max={1}
-                step={0.05}
-                size="sm"
-                animation={animation}
-                variantColor={variantColor}
-                customColor={customColor}
-                value={[muted ? 0 : volume]}
-                onValueChange={([v]) => player.setVolume(v ?? 0)}
-            />
+            {volumeControls}
         </div>
     );
 }

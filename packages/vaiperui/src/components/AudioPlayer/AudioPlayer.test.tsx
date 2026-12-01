@@ -112,13 +112,13 @@ describe("AudioPlayer waveform variant", () => {
     const heights = () => bars().map((b) => b.style.height);
     const settle = () => act(async () => {});
 
-    it("renders a compact card with the waveform, 'current / total' time and the speed button, no volume", () => {
+    it("renders a compact card with the waveform, 'current / total' time and the speed button and volume", () => {
         render(<AudioPlayer variant="waveform" src="/w1.mp3" />);
         expect(bars()).toHaveLength(52);
         expect(screen.getByText("0:00 / 0:00")).toBeInTheDocument();
         expect(screen.getByRole("button", { name: "Playback speed: 1x" })).toBeInTheDocument();
-        expect(screen.queryByRole("slider", { name: "Volume" })).not.toBeInTheDocument();
-        expect(screen.queryByRole("button", { name: "Mute" })).not.toBeInTheDocument();
+        expect(screen.getByRole("slider", { name: "Volume" })).toBeInTheDocument();
+        expect(screen.getByRole("button", { name: "Mute" })).toBeInTheDocument();
     });
 
     it("bars sets the number of bars", () => {

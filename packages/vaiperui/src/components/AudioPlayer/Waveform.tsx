@@ -149,7 +149,7 @@ export function Waveform({
                 dragging.current = false;
             }}
             className={cn(
-                "flex h-[34px] min-w-0 flex-1 touch-none select-none items-center gap-[2px] rounded-md focus:outline-none focus-visible:ring-4 focus-visible:ring-current/30",
+                "flex h-[34px] min-w-16 flex-1 touch-none select-none items-center gap-px rounded-md focus:outline-none focus-visible:ring-4 focus-visible:ring-current/30",
                 duration ? "cursor-pointer" : "cursor-default",
             )}
         >
@@ -165,7 +165,7 @@ export function Waveform({
                         key={i}
                         aria-hidden="true"
                         className={cn(
-                            "min-w-[2px] flex-1 rounded-full",
+                            "min-w-0 flex-1 rounded-full",
                             played ? "bg-current" : "bg-[var(--vpd-border-strong)]",
                             !peaks && "animate-pulse motion-reduce:animate-none",
                         )}
