@@ -19,6 +19,31 @@ export function Changelog({ locale, version }: AppProps & { version: string }) {
 
     const releases = [
         {
+            version: "1.1.0",
+            label: t(
+                "Audio player volume",
+                "Volume no player de áudio",
+                "Volumen en el reproductor de audio",
+            ),
+            notes: [
+                t(
+                    "AudioPlayer: the waveform variant now has mute and volume; click mutes, hover (or long-press on touch) opens the volume slider above the button.",
+                    "AudioPlayer: a variante waveform agora tem mudo e volume; clicar silencia, passar o mouse (ou segurar no toque) abre o controle de volume acima do botão.",
+                    "AudioPlayer: la variante waveform ahora tiene silencio y volumen; hacer clic silencia, pasar el mouse (o mantener en táctil) abre el control de volumen sobre el botón.",
+                ),
+                t(
+                    "AudioPlayer keeps a fixed size whatever the playback speed, and both variants share the same size.",
+                    "O AudioPlayer mantém tamanho fixo em qualquer velocidade, e as duas variantes têm o mesmo tamanho.",
+                    "El AudioPlayer mantiene un tamaño fijo con cualquier velocidad, y las dos variantes tienen el mismo tamaño.",
+                ),
+                t(
+                    "VideoPlayer: the time text is white.",
+                    "VideoPlayer: o texto do tempo é branco.",
+                    "VideoPlayer: el texto del tiempo es blanco.",
+                ),
+            ],
+        },
+        {
             version: "1.0.0",
             label: t("First stable release", "Primeira versão estável", "Primera versión estable"),
             notes: [

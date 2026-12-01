@@ -6,7 +6,7 @@ Only the latest published version of vaiperui receives security fixes.
 
 | Version        | Supported |
 | -------------- | :-------: |
-| 1.0.0 (latest) |    ✅     |
+| 1.1.0 (latest) |    ✅     |
 | Older versions |    ❌     |
 
 ## Reporting a vulnerability
