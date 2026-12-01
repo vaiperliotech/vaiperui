@@ -130,7 +130,10 @@ export function ComponentDoc({
                         </p>
                     ) : null}
                     <div className="mt-5 space-y-4">
-                        <PreviewWindow labels={labels} contentClassName="gap-x-8 gap-y-6">
+                        <PreviewWindow
+                            labels={labels}
+                            contentClassName={`gap-x-8 gap-y-6 ${slug === "audio-player" ? "flex-col" : ""}`}
+                        >
                             {group.items.map((item) => (
                                 <figure
                                     key={item.label}
