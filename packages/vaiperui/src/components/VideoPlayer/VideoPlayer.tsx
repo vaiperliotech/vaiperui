@@ -229,7 +229,7 @@ export function VideoPlayer({
                         value={[muted ? 0 : volume]}
                         onValueChange={([v]) => player.setVolume(v ?? 0)}
                     />
-                    <span className="ml-2 tabular-nums">
+                    <span className="ml-2 tabular-nums text-white">
                         {formatTime(current)} / {formatTime(duration)}
                     </span>
                     <span className="flex-1" />
